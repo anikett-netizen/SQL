@@ -1,169 +1,287 @@
-create database BankingDB1;
-use BankingDB1;
+use bankingdb;
+select * from Customers;
 
-create table Customers (
-CustomerID INT PRIMARY KEY ,FirstName varchar (50) ,
-LastName varchar (50), Email varchar (50),
-phone  varchar (15) , AccountCreationDate DATE ) ;
-insert into Customers values (1,'Aarav','patil','aarav@gmail.com',9878648684,'2026-01-13'),(2,'diya','Sharma','diya@gmail.com',9525668789,'2022-02-15'),(3,'rohan','mehta','rohan@gmail.com',8966466895,'2023-03-21'),(4,'sneha','rao','sneha@gmail.com',9237237998,'2025-01-25'),(5,'priya','verma','priya@gmail.com',8786831974,'2024-12-13')
-,(6,'Anjali','joshi','anjali@gmail.com',9871538164,'2020-02-18'),(7,'karan','gupta','karan@gmail.com',8771681692,'2019-11-30'),(8,'neha','desai','neha@gmail.com',9894296419,'2026-07-26'),(9,'rohit','kulkarni','rohit@gmail.com',8427361823,'2018-05-19'),
-(10,'pooja','nair','pooja@gmail.com',9858123152,'2021-10-21');
+create database BankingDB;
+use BankingDB;
+create table Customers(
+CustomerID int primary key,
+FirstName varchar(50),
+LastName varchar(50),
+Email varchar(100),
+Phone varchar(15),
+AccountCreationDate date
+);
 
-select * from Customers ;
+create	table Accounts(
+AccountID int primary key,
+CustomerID int,
+AccountType varchar(20),
+Balance decimal(10,2),
+foreign key(CustomerID) references Customers(CustomerID) );
 
-create table Accounts (  
-AccountID INT PRIMARY KEY , 
-CustomerID int , 
-AccountType varchar (20), Balance DECIMAL (10,2) ,
-FOREIGN KEY ( CustomerID) REFERENCES Customers(CustomerID)
-) ; 
-insert into Accounts values (1,1,'savings',50000.00),(2,2,'current',125000.00),(3,3,'savings',30500.75),(4,4,'savings',75250.00),(5,5,'current',210000.00),(6,6,'savings',15000.25),(7,7,'current',50000.00),
-(8,8,'savings',42500.60),(9,9,'current',67000.00),(10,10,'savings',89000.40);
 
-select * from Accounts ;
+create table Transactions(
+TransactionID int primary key,
+AccountID int,
+TransactionDate date,
+Amount decimal(10,2),
+TransactionType varchar(20),
+foreign key(AccountID) references Accounts(AccountID) );
 
-Create table Transactions ( TransactionID INT PRIMARY KEY , AccountID int , TransactionDate DATE ,
-Amount DECIMAL (10,2) ,TransactionType varchar ( 20) , FOREIGN KEY (AccountID) REFERENCES  Accounts(AccountID) ) ;
 
-insert into Transactions values (1,1,'2026-01-17',5000.00,'Deposit'),(2,2,'2026-01-13',12000.00,'Withdrawal'),(3,3,'2026-01-05',2500.00,'Deposit'),(4,4,'2026-01-10',7500.00,'Withdrawal'),(5,5,'2026-02-15',20000.00,'Deposit'),(6,6,'2026-03-21',1500.00,'Withdrawal'),(7,7,'2026-04-23',9800.00,'Deposit'),
-(8,8,'2026-08-23',4250.00,'Withdrawal'),(9,9,'2026-05-22',6700.00,'Deposit'),(10,10,'2026-04-11',8900.00,'Withdrawal');
+create table Branches (
+BranchID int primary key,
+BranchName varchar(100),
+BranchAddress varchar(200),
+BranchPhone varchar(15) );
 
-select * from Transactions ;
+create table AccountBranches(
+AccountID int,
+BranchID int,
+AssignmentDate date,
+foreign key (AccountID) references Accounts(AccountID),
+foreign key (BranchID) references Branches(BranchID) );
 
-create table Branches ( BranchID INT PRIMARY KEY , BranchName varchar (100), BranchAddress varchar (150), Branchphone varchar (20) ) ;
 
-insert into Branches values (1,'andheri branch','andheri west,Mumbai','02226251111'),(2,'Thane branch','Thane west,Thane','02225371222'),(3,'kalyan branch','kalyan east,kalyan','02512301333'),(4,'dadar branch','dadar east, Mumbai','02224301444'),(5,'borivali branch','borivali east,Mumbai','02228901555'),(6,'pune branch','shivaji nagar ,pune', '02025511666'),
-(7,'vashi branch','sector17,vashi','02227661777'),(8,'powai branch','powai,Mumbai','02225701888'),
-(9,'mulund branch','mulund west,Mumbai','02225601999'),(10,'panvel branch','panvel,navi Mumbai','02227451000');
+create table Loans(
+LoanID int primary key,
+CustomerID int,
+LoanAmount decimal (10,2),
+InterestRate decimal (5,2),
+StartDate date,
+EndDate date,
+foreign key (CustomerID) references Customers(CustomerID) );
+drop table Acocounts;
 
-select * from Branches ;
+USE BankingDB;
+alter table Customers
+add DateofBirth date;
 
-create table AccountBranches1 ( AccountID int , BranchID int , AssingmentDate DATE , 
-FOREIGN KEY ( AccountID) REFERENCES Accounts(AccountID), FOREIGN KEY (BranchID) REFERENCES Branches(BranchID) ) ; 
+alter table Customers
+modify Phone varchar(20);
 
-insert into AccountBranches1 values(1,1,'2026-01-15'),(2,2,'2022-02-13'),(3,3,'2023-03-15'),(4,4,'2025-01-25'),(5,5,'2024-12-13'),(6,6,'2020-02-18'),
-(7,7,'2019-11-30'),(8,8,'2026-07-26'),(9,9,'2018-05-19'),(10,10,'2021-10-21');
+alter table Customers
+MODIFY FirstName VARCHAR(50) NOT NULL;
 
-select * from AccountBranches1 ;
+alter table Customers
+ADD CONSTRAINT uq_Email UNIQUE (Email);
+
+
+
+insert into Customers(CustomerID,FirstName,LastName,Email,Phone,AccountCreationDate) 
+values('101','sahil','patil','sahil@gmail.com','8010105342','2015-02-08'),
+('102','suraj','pawar','suraj@gmail.com','8110105342','2017-09-13'),
+('103','aditya','kadam','aditya@gmail.com','862535342','2019-12-08'),
+('104','sumit','patil','sumit@gmail.com','8579425413','2022-02-17'),
+('105','mukesh','kamble','mukesh@gmail.com','9748516242','2026-06-16');
+
+insert into Accounts(AccountID,CustomerID,AccountType,Balance) 
+values(501,101,'saving',23000),
+(502,102,'current',33000),
+(503,103,'current',45000),
+(504,104,'saving',45000),
+(505,105,'current',113000);
+
+insert into Transactions(TransactionID,AccountID,TransactionDate,Amount,TransactionType)
+ values(701,501,'2025-08-02',3000,'deposit'),
+ (702,502,'2024-09-18',10000,'deposit'),
+ (703,503,'2025-11-05',6000,'withdrawal'),
+ (704,504,'2025-09-13',3000,'deposit'),
+ (705,505,'2026-08-25',13000,'withdrawal');
  
- create table Loans ( LoanID INT PRIMARY KEY , CustomerID int , LoanAmount DECIMAL (10,2) ,InterestRate DECIMAL (5,2) , StartDate DATE, 
- EndDate DATE , FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerId));
+ insert into Branches(BranchID,BranchName,BranchAddress,BranchPhone) 
+ values(1001,'kalyan','kalyan',021345),
+ (1002,'thane','thane',021333),
+ (1003,'dombivli','dombivli',021225),
+ (1004,'dadar','dadar',022346),
+ (1005,'badlapur','badlapur',021987);
+insert into AccountBranches(AccountID,BranchID,AssignmentDate)
+ values(501,1001,'2024-11-06'),
+ (502,1002,'2025-11-26'),
+ (503,1003,'2024-03-06'),
+ (504,1004,'2025-01-15'),
+ (505,1005,'2025-02-28');
+
+insert into Loans(LoanID,CustomerID,LoanAmount,InterestRate,StartDate,EndDate)
+ values(9201,101,50000,'8','2023-02-01','2024-07-01'),
+ (9202,102,60000,'7','2023-11-01','2024-09-01'),
+ (9203,103,70000,'8','2023-07-09','2025-07-01'),
+ (9204,104,50000,'8','2022-02-01','2024-07-01'),
+ (9205,105,90000,'7','2021-12-01','2023-08-01');
  
- insert into Loans values (1,1,500000.00,8.50,'2026-01-21','2031-01-21'),(2,2,750000.00,9.00,'2022-03-17','2027-03-17'),(3,3,300000.00,7.75,'2023-05-28','2028-05-28'),
- (4,4,1000000.00,8.25,'2025-01-26','2030-01-26'),(5,5,450000.00,9.10,'2025-01-21','2030-01-21'),(6,6,200000.00,7.50,'2020-03-12','2025-03-12'),
- (7,7,600000.00,8.75,'2020-01-14','2025-01-14'),(8,8,350000.00,8.00,'2026-08-30','2031-08-30'),
- (9,9,800000.00,9.25,'2018-06-26','2023-06-26'),(10,10,250000.00,7.90,'2021-11-24','2026-11-24');
- 
- select * from Loans ;
- 
-select * from Customers ;
- select * from Loans ;
- 
- show tables;
- 
-select Customers.CustomerID, Email, Phone, loanAmount, InterestRate from Customers
-join Loans on Customers.CustomerID = Loans.CustomerID;
+ SET SQL_SAFE_UPDATES=0;
 
+UPDATE Customers
+SET Phone='9878546875'
+WHERE CustomerID=101;
 
-select c.CustomerID, c.Email, c.Phone, l.loanAmount, l.InterestRate from Customers c
-join Loans l on c.CustomerID = l.CustomerID;
+SELECT * FROM Customers
+WHERE CustomerID = 101;
 
-select c.CustomerID, c.Email, c.Phone, l.loanAmount, l.InterestRate from Customers c
-left outer join Loans l on c.CustomerID = l.CustomerID;
+SELECT * FROM Accounts
+WHERE AccountType = 'Savings';
 
-select c.CustomerID, c.Email, c.Phone, l.loanAmount, l.InterestRate from Customers c
-right outer join Loans l on c.CustomerID = l.CustomerID;
+SELECT * FROM Accounts
+WHERE Balance > 25000;
 
-insert into Customers values ( 11,'Pranav','patil','Pranav@gmail.com',8878648684,'2026-01-13');
+SELECT * FROM Transactions
+WHERE Amount BETWEEN 5000 AND 20000;
 
+SELECT * FROM Customers
+WHERE CustomerID IN (101,102,103);
 
-select * from Customers
-natural join Loans;
+SELECT * FROM Customers
+WHERE FirstName LIKE 's%';
 
-select * from Customers
-cross join Loans;
+SELECT * FROM Customers
+ORDER BY FirstName ASC;
 
-show tables;
+SELECT * FROM Accounts
+ORDER BY Balance DESC;
 
+SELECT DISTINCT AccountType
+FROM Accounts;
 
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
 
+SELECT AccountID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS BalanceRank
+FROM Accounts;
 
-create view VW_customers as
-select CustomerID,FirstName,LastName, Email from VW_customers;
-select * from VW_customers;
-insert into VW_customers values (1,'Aarav','patil','aarav@gmail.com'),
-(2,'diya','Sharma','diya@gmail.com'),(3,'rohan','mehta','rohan@gmail.com'),
-(4,'sneha','rao','sneha@gmail.com'),(5,'priya','verma','priya@gmail.com');
+SELECT TransactionID,
+       Amount,
+       SUM(Amount) OVER (ORDER BY TransactionDate) AS RunningTotal
+FROM Transactions;
 
-select * from VW_customers;
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'A%';
 
-UPDATE VW_customers SET firstname = 'aarav', lastname = 'patil' 
-WHERE customerID = 1;
+SELECT *
+FROM Customers
+WHERE Email LIKE '%gmail%';
 
-create view vw_cust_details
-as
-select customerID, concat(firstname,' ',lastname) as Name, email from customers;
+SELECT * FROM Customers
+WHERE LastName LIKE '%kar%';
 
-select * from vw_cust_details;
+SELECT * FROM Accounts
+WHERE AccountType IN ('saving');
 
+Select * FROM Transactions
+WHERE TransactionType IN ('deposit');
 
-insert into vw_cust_details (customerID,Name,email) values (1,'Aarav','patil','aarav@gmail.com')
-set email = 'aarav@gmail.com' where customerID = 1);
+SELECT * FROM Customers 
+WHERE CustomerID IN (101,102,104);
 
+SELECT * FROM Customers
+ORDER BY LastName asc;
 
+SELECT * FROM Accounts
+ORDER BY Balance DESC;
 
-delete vw_cust_details;
+SELECT * FROM Transactions
+ORDER BY TransactionDate desc;
 
+SELECT * FROM Accounts
+ORDER BY Balance desc
+limit 5;
 
-alter view vw_cust_details
-as 
-select CustomerID,firstName, Email from VW_customers;
+SELECT * FROM Customers 
+LIMIT 3;
 
-update vw_cust_details
-select CustomerID,Name, Email from VW_customers;
+SELECT * FROM Transactions
+LIMIT 5 OFFSET 2;
 
-create or replace view vw_cust_details 
-as 
-select CustomerID,firstName, Email,phone from customers; 
+SELECT * FROM Accounts
+WHERE AccountType ='saving'
+ORDER BY Balance desc;
 
-select * from vw_cust_details;
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'S%'
+LIMIT 5;
 
-show tables;
-
-select * from VW_transactions;
-
-create or replace view VW_Transactions
-as 
-select TransactionType , sum(amount) as total from transactions
-group by TransactionType
-order by sum(amount);
-
-show tables;
-
-select * from loans;
-create or replace view VW_Loans
-as 
-select LoanID,loanAmount,interestRate,StartDate from Loans
-where LoanID > 5
-with check option;
-
-select* from VW_Loans;
-
-insert into VW_Loans values( 11,4000,3.3,'2020-03-12');
-
-create or replace view VW_Customers
-as 
-select Customers.CustomerID, Email, Phone, loanAmount, InterestRate from Customers
-join Loans on Customers.CustomerID = Loans.CustomerID;
-
-select * from VW_Customers;
-insert into VW_Customers 
-
-	
-update VW_Customers
-set loanAmount = 550000.00
-where CustomerID = 10 ;
+SELECT * FROM Transactions
+WHERE TransactionType IN ('deposit')
+ORDER BY TransactionDate DESC;
 
 
 
+SELECT * FROM Customers;
 
+SELECT FirstName,
+upper(FirstName) AS Upper_Name
+FROM Customers;
+
+SELECT FirstName,
+lower(FirstName) AS Lower_Name
+FROM Customers;
+
+SELECT FirstName,
+length(FirstName) AS Length_Name
+FROM Customers;
+
+SELECT FirstName,
+left(FirstName,3) as initial
+FROM Customers;
+
+SELECT concat(FirstName,' ',LastName) AS FULL_NAME
+FROM Customers;
+
+SELECT round(17482.34) AS rROUNDED_VALUE;
+
+SELECT ceil(1245.27) AS CEIL_VALUE;
+
+SELECT FLOOR(1245.67) AS FLOOR_VALUE;
+
+SELECT ABS(-3456) AS POSITIVE_VALUE;-- IT ALWAYS RETURN POSITIVE VALUE
+
+SELECT MOD(23,2) AS REMAINDER_VALUE;-- IT ALWAYS RETURN REMAIN VALUE
+
+
+SELECT * FROM Customers;
+
+SELECT CURDATE();
+
+SELECT now();
+
+SELECT FirstName,
+ifnull(Phone,'Not Available') AS PhoneNumber
+FROM Customers;
+
+SELECT GREATEST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS LatestBirthDate;
+
+SELECT FirstName,
+nullif(FirstName,'sumit') AS RESULT
+FROM Customers;
+
+SELECT SUM(Balance) AS TOTAL FROM Accounts;
+
+SELECT avg(Balance) AS avg_amount FROM Accounts;
+
+SELECT max(Balance) AS max_amount FROM Accounts;
+
+SELECT min(Balance) AS min_amount FROM Accounts;
+
+SELECT count(AccountID) AS TOTAL_ACCOUNTS FROM Accounts;
+
+SELECT AccountType,
+sum(Balance) AS TOTAL_BALANCE 
+FROM Accounts
+GROUP BY AccountType;
+
+
+SELECT AccountType,
+sum(Balance) AS TOTAL_BALANCE 
+FROM Accounts
+GROUP BY AccountType
+HAVING SUM(Balance) > 25000;
